@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-colorblind="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wordle Plus - The Ultimate Multi-Mode Word Game</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Play Wordle Plus with Daily challenges, Unlimited practice, and arcade Time Attack modes. Choose between 4, 5, and 6 letter words with dynamic analytics tracking.">
+  <meta name="keywords" content="wordle, word game, puzzles, brain training, daily wordle, play wordle unlimited, time attack wordle, wordle deluxe">
+  <meta name="author" content="Antigravity Dev">
+  <meta name="theme-color" content="#121620">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- App Orchestrator Module -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- Game Wrapper -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <h1 class="logo" id="app-title">WORDLE<span class="logo-plus">PLUS</span></h1>
+        
+        <div class="header-actions">
+          <button class="icon-btn" id="info-btn" title="How to Play" aria-label="How to Play">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </button>
+          <button class="icon-btn" id="stats-btn" title="Statistics" aria-label="Statistics">
+            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+          </button>
+          <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Selectors (Mode and Word Length) -->
+      <div class="selectors-bar">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="classic" role="tab" aria-selected="true">CLASSIC</button>
+          <button class="mode-tab" data-mode="time-attack" role="tab" aria-selected="false">TIME ATTACK</button>
+        </div>
+        
+        <div class="length-selector" title="Choose Word Length">
+          <button class="length-btn" data-length="4">4</button>
+          <button class="length-btn active" data-length="5">5</button>
+          <button class="length-btn" data-length="6">6</button>
+        </div>
+      </div>
+      
+      <!-- Time Attack Timer Panel (Hidden by default) -->
+      <div class="timer-container" id="timer-container">
+        <div class="timer-info-row">
+          <div>WORDS SOLVED: <span class="score-value" id="time-attack-score">0</span></div>
+          <div>TIME REMAINING: <span class="timer-value" id="time-remaining">3:00</span></div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="timer-progress-fill"></div>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Feedbacks Alert Banners -->
+    <div class="toast-container" id="toast-container"></div>
+    
+    <!-- Board -->
+    <main class="board-container">
+      <div class="board grid-5" id="board" aria-label="Game board">
+        <!-- Dynamically rendered cells -->
+      </div>
+    </main>
+    
+    <!-- On-screen Keyboard -->
+    <footer class="keyboard-container">
+      <div class="keyboard" id="keyboard" aria-label="On-screen Keyboard">
+        <div class="keyboard-row">
+          <button class="key" data-key="q">q</button>
+          <button class="key" data-key="w">w</button>
+          <button class="key" data-key="e">e</button>
+          <button class="key" data-key="r">r</button>
+          <button class="key" data-key="t">t</button>
+          <button class="key" data-key="y">y</button>
+          <button class="key" data-key="u">u</button>
+          <button class="key" data-key="i">i</button>
+          <button class="key" data-key="o">o</button>
+          <button class="key" data-key="p">p</button>
+        </div>
+        <div class="keyboard-row">
+          <div style="flex: 0.5;"></div>
+          <button class="key" data-key="a">a</button>
+          <button class="key" data-key="s">s</button>
+          <button class="key" data-key="d">d</button>
+          <button class="key" data-key="f">f</button>
+          <button class="key" data-key="g">g</button>
+          <button class="key" data-key="h">h</button>
+          <button class="key" data-key="j">j</button>
+          <button class="key" data-key="k">k</button>
+          <button class="key" data-key="l">l</button>
+          <div style="flex: 0.5;"></div>
+        </div>
+        <div class="keyboard-row">
+          <button class="key key-large" data-key="enter" id="key-enter">ENTER</button>
+          <button class="key" data-key="z">z</button>
+          <button class="key" data-key="x">x</button>
+          <button class="key" data-key="c">c</button>
+          <button class="key" data-key="v">v</button>
+          <button class="key" data-key="b">b</button>
+          <button class="key" data-key="n">n</button>
+          <button class="key" data-key="m">m</button>
+          <button class="key key-large" data-key="backspace" id="key-backspace" aria-label="Backspace">BACK</button>
+        </div>
+      </div>
+    </footer>
+    
+  </div>
+
+  <!-- Modal 1: How to Play -->
+  <div class="modal-overlay" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h2 class="modal-title" id="info-title">How to Play</h2>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" style="pointer-events:none; width: 18px; height:18px;"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <p class="instruction-text">Guess the word in 6 tries. Each guess must be a valid word of the chosen length.</p>
+        <p class="instruction-text" style="margin-top: 8px;">The color of the tiles will change to show how close your guess was to the word.</p>
+        
+        <div class="example-grid">
+          <div class="example-row">
+            <div class="example-tile correct">C</div>
+            <div class="example-tile">O</div>
+            <div class="example-tile">D</div>
+            <div class="example-tile">E</div>
+            <div class="instruction-text">The letter <strong>C</strong> is in the word and in the correct spot.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-tile">F</div>
+            <div class="example-tile present">L</div>
+            <div class="example-tile">O</div>
+            <div class="example-tile">W</div>
+            <div class="instruction-text">The letter <strong>L</strong> is in the word but in the wrong spot.</div>
+          </div>
+          <div class="example-row">
+            <div class="example-tile">H</div>
+            <div class="example-tile">E</div>
+            <div class="example-tile absent">A</div>
+            <div class="example-tile">P</div>
+            <div class="instruction-text">The letter <strong>A</strong> is not in the word in any spot.</div>
+          </div>
+        </div>
+        
+        <h3 class="stat-header" style="margin-top: 20px;">Game Modes</h3>
+        <p class="instruction-text"><strong>Classic:</strong> Standard gameplay. Solve the puzzle in 6 attempts, with options for 4, 5, or 6 letter words.</p>
+        <p class="instruction-text" style="margin-top: 6px;"><strong>Time Attack:</strong> Arcade style survival. Guess words to earn bonus time and see how many you can solve before the clock runs out.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Statistics -->
+  <div class="modal-overlay" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h2 class="modal-title" id="stats-title">Statistics</h2>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" style="pointer-events:none; width: 18px; height: 18px;"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="stats-summary">
+          <div class="stat-item">
+            <div class="stat-number" id="stat-played">0</div>
+            <div class="stat-label">Played</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-win-pct">0</div>
+            <div class="stat-label">Win %</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-streak">0</div>
+            <div class="stat-label">Streak</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-max-streak">0</div>
+            <div class="stat-label">Max Streak</div>
+          </div>
+        </div>
+        
+        <h3 class="stat-header">Guess Distribution</h3>
+        <div id="guess-dist-container" class="guess-dist-bar-container">
+          <!-- Dynamically populated guess chart bars -->
+        </div>
+        
+        <div class="modal-footer-actions">
+          <button class="btn-primary" id="restart-btn" style="flex: 1;">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Settings -->
+  <div class="modal-overlay" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card glass">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settings-title">Settings</h2>
+        <button class="modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" style="pointer-events:none; width: 18px; height: 18px;"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Dark Theme</span>
+            <span class="setting-desc">Switch dashboard to dark mode</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="theme-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Sound Effects</span>
+            <span class="setting-desc">Synthesized sound click events</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="sound-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+
+        
+        <div style="margin-top: 30px; font-size: 11px; text-align: center; color: var(--text-secondary); border-top: 1px solid var(--border-color); padding-top: 15px;">
+          Wordle Plus v2.0 &bull; Built with Pure JS, CSS & HTML5
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
